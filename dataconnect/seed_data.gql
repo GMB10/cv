@@ -1,0 +1,118 @@
+mutation SeedData @transaction @auth(level: USER, insecureReason: "Seed data mutation, safe to be run by any logged-in user.") {
+  user_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      displayName: "Alice Smith",
+      createdAt: "2023-01-01T10:00:00Z",
+      email: "alice@example.com",
+      photoUrl: "https://example.com/alice.jpg"
+    },
+    {
+      id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      displayName: "Bob Johnson",
+      createdAt: "2023-01-02T11:00:00Z",
+      email: "bob@example.com",
+      photoUrl: "https://example.com/bob.jpg"
+    }
+  ])
+  movie_insertMany(data: [
+    {
+      id: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      title: "The Great Adventure",
+      year: 2020,
+      createdAt: "2023-01-03T12:00:00Z",
+      summary: "A thrilling journey across uncharted lands.",
+      genres: ["Adventure", "Action"],
+      runtime: 120
+    },
+    {
+      id: "d4e5f6a7-b8c9-0123-4567-890abcdef012",
+      title: "Mystery in the Moonlight",
+      year: 2021,
+      createdAt: "2023-01-04T13:00:00Z",
+      summary: "A detective unravels a complex mystery under the full moon.",
+      genres: ["Mystery", "Thriller"],
+      runtime: 105
+    }
+  ])
+  list_insertMany(data: [
+    {
+      id: "e5f6a7b8-c9d0-1234-5678-90abcdef0123",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      name: "Alice's Favorites",
+      public: true,
+      createdAt: "2023-01-05T14:00:00Z",
+      updatedAt: "2023-01-05T14:00:00Z",
+      description: "My top movie picks."
+    },
+    {
+      id: "f6a7b8c9-d0e1-2345-6789-0abcdef01234",
+      userId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      name: "Bob's Watchlist",
+      public: false,
+      createdAt: "2023-01-06T15:00:00Z",
+      updatedAt: "2023-01-06T15:00:00Z",
+      description: "Movies I plan to watch soon."
+    }
+  ])
+  listMovie_insertMany(data: [
+    {
+      listId: "e5f6a7b8-c9d0-1234-5678-90abcdef0123",
+      movieId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      position: 1,
+      note: "Highly recommended for adventure lovers."
+    },
+    {
+      listId: "e5f6a7b8-c9d0-1234-5678-90abcdef0123",
+      movieId: "d4e5f6a7-b8c9-0123-4567-890abcdef012",
+      position: 2,
+      note: "Kept me on the edge of my seat!"
+    },
+    {
+      listId: "f6a7b8c9-d0e1-2345-6789-0abcdef01234",
+      movieId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      position: 1,
+      note: "Heard good things about this one."
+    }
+  ])
+  watch_insertMany(data: [
+    {
+      id: "a0b1c2d3-e4f5-6789-0123-456789abcdef",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      movieId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      createdAt: "2023-01-10T18:30:00Z",
+      watchDate: "2023-01-10",
+      location: "Home"
+    },
+    {
+      id: "b1c2d3e4-f5a6-7890-1234-567890abcdef0",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      movieId: "d4e5f6a7-b8c9-0123-4567-890abcdef012",
+      createdAt: "2023-01-12T20:00:00Z",
+      watchDate: "2023-01-12",
+      location: "Cinema"
+    }
+  ])
+  review_insertMany(data: [
+    {
+      id: "z9y8x7w6-v5u4-3210-9876-543210fedcba",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      movieId: "c3d4e5f6-a7b8-9012-3456-7890abcdef01",
+      watchId: "a0b1c2d3-e4f5-6789-0123-456789abcdef",
+      rating: 5,
+      createdAt: "2023-01-10T19:00:00Z",
+      updatedAt: "2023-01-10T19:00:00Z",
+      review: "Absolutely loved this movie! Great action and story."
+    },
+    {
+      id: "y8x7w6v5-u4t3-2109-8765-43210fedcba9",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      movieId: "d4e5f6a7-b8c9-0123-4567-890abcdef012",
+      watchId: "b1c2d3e4-f5a6-7890-1234-567890abcdef0",
+      rating: 4,
+      createdAt: "2023-01-12T21:00:00Z",
+      updatedAt: "2023-01-12T21:00:00Z",
+      review: "A very clever mystery, though a bit slow-paced at times."
+    }
+  ])
+}

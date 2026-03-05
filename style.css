@@ -1,0 +1,67 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc;
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg,#8b5cf6 0%,#ec4899 50%,#3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg {
+    background: linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%);
+}
+
+/* Conteneur général */
+#cv-preview-container {
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    --color-header: #4f46e5;
+    --color-title: #4f46e5;
+    --color-text: #1e293b;
+}
+
+/* Moderne : sidebar gauche */
+#cv-preview-container.template-modern {
+    flex-direction: row;
+}
+#cv-preview-container.template-modern #cv-left {
+    flex: 1;
+    padding: 1rem;
+    background: var(--color-header);
+    color: white;
+}
+#cv-preview-container.template-modern #cv-right {
+    flex: 2;
+    padding: 1rem;
+}
+
+/* Minimaliste : colonne unique */
+#cv-preview-container.template-minimal {
+    flex-direction: column;
+    background: white;
+}
+#cv-preview-container.template-minimal #cv-left,
+#cv-preview-container.template-minimal #cv-right {
+    flex: unset;
+    padding: 0;
+}
+
+/* Créatif : bandeau coloré */
+#cv-preview-container.template-creative {
+    flex-direction: column;
+}
+#cv-preview-container.template-creative #cv-header {
+    background: var(--color-header);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}

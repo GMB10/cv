@@ -1,0 +1,41 @@
+query ListAllMovies @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only retrieves public movie information.") {
+  movies {
+    id
+    title
+    year
+    genres
+    summary
+    runtime
+  }
+}
+
+mutation CreateNewList($name: String!, $public: Boolean!, $description: String) @auth(level: USER) {
+  list_insert(data: {
+    name: $name,
+    public: $public,
+    description: $description,
+    userId_expr: "auth.uid",
+    createdAt_expr: "request.time",
+    updatedAt_expr: "request.time"
+  })
+}
+
+query GetUserLists @auth(level: USER) {
+  lists(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    public
+    description
+    createdAt
+    updatedAt
+  }
+}
+
+mutation AddMovieToList($listId: UUID!, $movieId: UUID!, $position: Int!, $note: String) @auth(level: USER) {
+  listMovie_insert(data: {
+    listId: $listId,
+    movieId: $movieId,
+    position: $position,
+    note: $note
+  })
+}

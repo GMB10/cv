@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Generator Pro - Créez votre avenir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-bold text-2xl tracking-tight">
+                <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center text-white">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <span>CV<span class="text-indigo-600">Gen</span><span class="text-slate-400">Pro</span></span>
+            </div>
+            <div id="user-nav" class="hidden flex items-center gap-4">
+                <span id="display-user" class="text-sm font-medium text-slate-600"></span>
+                <button onclick="logout()" class="text-sm text-red-500 hover:underline">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: AUTHENTIFICATION -->
+    <section id="auth-section" class="min-h-screen pt-24 pb-12 px-6 flex items-center">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold">
+                    ✨ Gratuit et Sans Limite
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight">
+                    Créez votre CV <br>
+                    <span class="gradient-text text-6xl">Professionnel</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-lg">
+                    Rejoignez des milliers de candidats qui ont décroché le job de leurs rêves grâce à nos modèles optimisés pour les recruteurs.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-6 rounded-2xl bg-amber-50 border border-amber-100 flex items-start gap-4 shadow-sm transition hover:shadow-md">
+                        <div class="p-3 bg-amber-500 rounded-xl text-white"><i data-lucide="zap"></i></div>
+                        <div>
+                            <h3 class="font-bold">Création Rapide</h3>
+                            <p class="text-sm text-slate-600">Moins de 5 minutes</p>
+                        </div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-rose-50 border border-rose-100 flex items-start gap-4 shadow-sm transition hover:shadow-md">
+                        <div class="p-3 bg-rose-500 rounded-xl text-white"><i data-lucide="layers"></i></div>
+                        <div>
+                            <h3 class="font-bold">Templates Pros</h3>
+                            <p class="text-sm text-slate-600">Designs modernes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auth coté droit -->
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-indigo-300/20 blur-3xl rounded-full"></div>
+                <div class="glass-card p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-100">
+                    <h2 class="text-2xl font-bold mb-2">Bienvenue sur CVGenPro!</h2>
+                    <p class="text-slate-500 mb-8">Connectez-vous pour commencer votre CV.</p>
+                    
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                            <input type="email" required placeholder="nom@exemple.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Mot de passe</label>
+                            <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl gradient-bg text-white font-bold text-lg shadow-lg hover:opacity-90 transition transform hover:-translate-y-1">
+                            Se connecter 🚀
+                        </button>
+                    </form>
+                    <p class="mt-6 text-center text-sm text-slate-500">
+                        Pas de compte ? <a href="inscription.html" class="text-indigo-800 font-semibold">Inscrivez-vous gratuitement</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SELECTION TEMPLATE -->
+    <section id="template-section" class="hidden min-h-screen pt-32 pb-12 px-6 bg-slate-100">
+        <div class="max-w-6xl mx-auto text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4">Choisissez un modèle</h2>
+            <p class="text-slate-600">Tous nos modèles sont personnalisables et optimisés pour les systèmes ATS.</p>
+        </div>
+        
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="template-card group cursor-pointer" onclick="startEditor('modern')">
+                <div class="bg-white p-4 rounded-2xl shadow-xl transition group-hover:ring-4 ring-indigo-500 group-hover:-translate-y-2">
+                    <div class="aspect-[3/4] bg-slate-200 rounded-lg overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-indigo-900/40 transition">
+                            <span class="px-6 py-2 bg-white rounded-full font-bold shadow-lg">Utiliser ce style</span>
+                        </div>
+                        <img src="img/photo_Cv_Moderne.png" alt="Template Moderne" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-xl">Le Moderne</h3>
+                    <p class="text-sm text-slate-500">Élégant, avec colonne latérale sombre.</p>
+                </div>
+            </div>
+            <div class="template-card group cursor-pointer" onclick="startEditor('minimal')">
+                <div class="bg-white p-4 rounded-2xl shadow-xl transition group-hover:ring-4 ring-rose-500 group-hover:-translate-y-2">
+                    <div class="aspect-[3/4] bg-slate-200 rounded-lg overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-rose-900/40 transition">
+                            <span class="px-6 py-2 bg-white rounded-full font-bold shadow-lg">Utiliser ce style</span>
+                        </div>
+                        <img src="img/photo_Cv_Minimaliste.png" alt="Template Minimaliste" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-xl">Le Minimaliste</h3>
+                    <p class="text-sm text-slate-500">Focus sur le contenu, pur et académique.</p>
+                </div>
+            </div>
+            <div class="template-card group cursor-pointer" onclick="startEditor('creative')">
+                <div class="bg-white p-4 rounded-2xl shadow-xl transition group-hover:ring-4 ring-blue-500 group-hover:-translate-y-2">
+                    <div class="aspect-[3/4] bg-slate-200 rounded-lg overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-blue-900/40 transition">
+                            <span class="px-6 py-2 bg-white rounded-full font-bold shadow-lg">Utiliser ce style</span>
+                        </div>
+                        <img src="img/photo_Cv_Executif.png" alt="Template Créatif" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-xl">L'Exécutif</h3>
+                    <p class="text-sm text-slate-500">Dynamique avec des en-têtes colorés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EDITEUR -->
+    <section id="editor-section" class="hidden min-h-screen pt-24 bg-white">
+        <div class="flex flex-col md:flex-row h-[calc(100vh-96px)]">
+            <!-- Formulaire -->
+            <div class="w-full md:w-1/2 overflow-y-auto p-8 border-b md:border-b-0 md:border-r border-slate-200">
+                <div class="max-w-xl mx-auto space-y-10">
+                    <!-- Choix couleurs -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-indigo-600">Personnalisation des couleurs</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block mb-1 text-sm font-medium">Couleur header</label>
+                                    <input type="color" id="color-header" value="#4f46e5" class="w-full h-10 border rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block mb-1 text-sm font-medium">Couleur titres</label>
+                                    <input type="color" id="color-title" value="#4f46e5" class="w-full h-10 border rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block mb-1 text-sm font-medium">Couleur texte</label>
+                                    <input type="color" id="color-text" value="#1e293b" class="w-full h-10 border rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold">Édition du CV</h2>
+                        <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                            <i data-lucide="download" class="w-4 h-4"></i> Exporter PDF
+                        </button>
+                    </div>
+
+                    <!-- Infos Perso -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                            <i data-lucide="user" class="w-5 h-5"></i> Informations Personnelles
+                        </h3>
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                            <div id="photo-preview" class="w-20 h-20 rounded-full bg-slate-200 flex items-center justify-center border-2 border-white shadow-sm overflow-hidden">
+                                <i data-lucide="camera" class="text-slate-400"></i>
+                            </div>
+                            <label class="cursor-pointer bg-white border border-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-50">
+                                Changer la photo
+                                <input type="file" id="imageInput" class="hidden" accept="image/*">
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="in-name" placeholder="Nom complet" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                            <input type="text" id="in-title" placeholder="Poste visé" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                            <textarea id="in-bio" rows="3" placeholder="À propos de vous..." class="cv-input col-span-1 md:col-span-2 w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                            <i data-lucide="mail" class="w-5 h-5"></i> Contact & Liens
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="email" id="in-email" placeholder="Email" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                            <input type="tel" id="in-phone" placeholder="Téléphone" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                            <input type="text" id="in-location" placeholder="Ville, Pays" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                            <input type="text" id="in-linkedin" placeholder="LinkedIn URL" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg focus:ring-2 ring-indigo-500 outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Expériences -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i> Expériences Professionnelles
+                            </h3>
+                            <button id="add-exp" class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-sm hover:bg-indigo-200">Ajouter</button>
+                        </div>
+                        <div id="experience-list" class="space-y-4">
+                            <div class="p-4 bg-slate-50 rounded-xl space-y-2">
+                                <input type="text" placeholder="Entreprise" class="in-exp-company cv-input w-full bg-transparent font-bold outline-none">
+                                <input type="text" placeholder="Période (ex: 2021 - Présent)" class="in-exp-date cv-input w-full bg-transparent text-sm outline-none">
+                                <textarea placeholder="Description des missions..." class="in-exp-desc cv-input w-full bg-transparent text-sm outline-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compétences -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                                <i data-lucide="star" class="w-5 h-5"></i> Compétences
+                            </h3>
+                            <button id="add-skill" class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-sm hover:bg-indigo-200">Ajouter</button>
+                        </div>
+                        <div id="skill-list" class="space-y-2">
+                            <input type="text" placeholder="Compétence (ex: JavaScript)" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Langues -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                                <i data-lucide="globe" class="w-5 h-5"></i> Langues
+                            </h3>
+                            <button id="add-lang" class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-sm hover:bg-indigo-200">Ajouter</button>
+                        </div>
+                        <div id="lang-list" class="space-y-2">
+                            <input type="text" placeholder="Langue (ex: Anglais - Courant)" class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Centres d'intérêt -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-lg font-semibold flex items-center gap-2 text-indigo-600">
+                                <i data-lucide="heart" class="w-5 h-5"></i> Centres d'intérêt
+                            </h3>
+                            <button id="add-interest" class="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-sm hover:bg-indigo-200">Ajouter</button>
+                        </div>
+                        <div id="interest-list" class="space-y-2">
+                            <input type="text" placeholder="Ex: Football, Lecture..." class="cv-input w-full p-3 bg-slate-50 border-none rounded-lg outline-none">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Aperçu -->
+            <div id="cv-preview-container" class="w-full max-w-md bg-white shadow-xl rounded-xl overflow-hidden">
+
+                <!-- HEADER CV -->
+                <div class="bg-indigo-600 text-white p-6 text-center">
+                    <div id="preview-photo" class="w-20 h-20 mx-auto mb-3 rounded-full bg-white overflow-hidden"></div>
+                    <h2 id="preview-name" class="text-xl font-bold">Nom Complet</h2>
+                    <p id="preview-title" class="text-indigo-200">Poste Visé</p>
+                </div>
+
+                <!-- CONTENU -->
+                <div class="p-6 space-y-6">
+
+                    <!-- A PROPOS -->
+                    <div>
+                                                <h3 class="font-bold text-indigo-600 mb-2">Profil</h3>
+                        <p id="preview-bio" class="text-sm text-slate-700">
+                            À propos de vous...
+                        </p>
+                    </div>
+
+                    <!-- CONTACT -->
+                    <div>
+                        <h3 class="font-bold text-indigo-600 mb-2">Contact</h3>
+                        <div class="text-sm text-slate-600 space-y-1">
+                            <div>Email : <span id="preview-email">exemple@mail.com</span></div>
+                            <div>Téléphone : <span id="preview-phone">+228 90 00 00 00</span></div>
+                            <div>Ville : <span id="preview-location">Ville, Pays</span></div>
+                            <div>LinkedIn : <span id="preview-linkedin">linkedin.com/in/exemple</span></div>
+                        </div>
+                    </div>
+
+                    <!-- EXPERIENCE -->
+                    <div>
+                        <h3 class="font-bold text-indigo-600 mb-2">Expériences Professionnelles</h3>
+                        <div id="preview-experience" class="space-y-3">
+                            <!-- Les expériences seront injectées ici via JS -->
+                        </div>
+                    </div>
+
+                    <!-- COMPETENCES -->
+                    <div>
+                        <h3 class="font-bold text-indigo-600 mb-2">Compétences</h3>
+                        <ul id="preview-skills" class="flex flex-wrap gap-2 text-sm text-slate-700">
+                            <!-- Compétences injectées via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- LANGUES -->
+                    <div>
+                        <h3 class="font-bold text-indigo-600 mb-2">Langues</h3>
+                        <ul id="preview-langs" class="flex flex-wrap gap-2 text-sm text-slate-700">
+                            <!-- Langues injectées via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- CENTRES D'INTERET -->
+                    <div>
+                        <h3 class="font-bold text-indigo-600 mb-2">Centres d'intérêt</h3>
+                        <ul id="preview-interests" class="flex flex-wrap gap-2 text-sm text-slate-700">
+                            <!-- Centres d'intérêt injectés via JS -->
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
+            <p>© 2024 CV Generator Pro. Conçu avec passion par un étudiant pour les futurs talents.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module">
+  import { auth } from './firebase.js';
+  import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+
+  const loginForm = document.getElementById('loginForm');
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = loginForm.querySelector('input[type="email"]').value.trim();
+    const password = loginForm.querySelector('input[type="password"]').value.trim();
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then(userCredential => {
+        const user = userCredential.user;
+        console.log("Connecté:", user.displayName, user.email);
+        window.location.href = "editor.html"; // Redirection après connexion
+      })
+      .catch(error => {
+        alert(error.message);
+      });
+  });
+
+  // Optionnel : afficher l'utilisateur connecté dans le nav
+  auth.onAuthStateChanged(user => {
+    const displayUser = document.getElementById('display-user');
+    if(user){
+      displayUser.textContent = user.displayName || user.email;
+      document.getElementById('user-nav').classList.remove('hidden');
+    }
+  });
+
+  // Déconnexion
+  window.logout = () => {
+    auth.signOut().then(() => location.reload());
+  }
+</script>
+</body>
+</html>
